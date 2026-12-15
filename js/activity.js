@@ -10,6 +10,8 @@
     const p = s.split("-");
     return p[0] + "년 " + Number(p[1]) + "월 " + Number(p[2]) + "일";
   }
+  // 하루가 아닌 활동은 when 에 「5월」, 「9월 16일 · 10월 20일」처럼 적는다
+  function day(a) { return a.when ? a.date.slice(0, 4) + "년 " + esc(a.when) : fmt(a.date); }
   async function load() {
     const r = await fetch("data/activities.json");
     if (!r.ok) throw new Error(r.status);
@@ -20,7 +22,7 @@
       return '<a class="act-photo" href="' + esc(p.src) + '" target="_blank"><img src="' + esc(p.src) + '" alt="' + esc(p.alt) + '" loading="lazy"></a>';
     }).join("");
     return '<article class="act-card" id="a-' + esc(a.id) + '">' +
-      '<p class="act-meta"><span class="event-tag">' + esc(a.category) + "</span> " + fmt(a.date) + (a.place ? " · " + esc(a.place) : "") + "</p>" +
+      '<p class="act-meta"><span class="event-tag">' + esc(a.category) + "</span> " + day(a) + (a.place ? " · " + esc(a.place) : "") + "</p>" +
       "<h3>" + esc(a.title) + "</h3><p>" + esc(a.summary) + "</p>" +
       (photos ? '<div class="act-photos">' + photos + "</div>" : "") +
       (/^https:\/\//.test(a.blog_url || "") ? '<p><a class="text-link" href="' + esc(a.blog_url) + '" target="_blank" rel="noopener">블로그에서 자세히 보기 →</a></p>' : "") +
@@ -69,7 +71,7 @@
     try {
       box.innerHTML = (await load()).slice(0, n).map(function (a) {
         return '<a class="feed-card" href="gallery.html#a-' + esc(a.id) + '"><div class="feed-body"><span class="event-tag">' + esc(a.category) + "</span><h3>" + esc(a.title) +
-          "</h3><p>" + esc(a.summary) + '</p><span class="feed-date">' + fmt(a.date) + "</span></div></a>";
+          "</h3><p>" + esc(a.summary) + '</p><span class="feed-date">' + day(a) + "</span></div></a>";
       }).join("");
     } catch (e) { box.innerHTML = '<p class="feed-empty"><a href="gallery.html">활동일지 보기 →</a></p>'; }
   };
