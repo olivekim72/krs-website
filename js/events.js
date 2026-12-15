@@ -65,7 +65,7 @@ async function loadEvents(targetId, limit) {
 
     _ensureEventModal();
   } catch (e) {
-    target.innerHTML = "<p style='color:#999'>행사 데이터를 불러오지 못했습니다. (data/events.json 확인)</p>";
+    target.innerHTML = "<p style='color:#999'>행사 일정을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>";
   }
 }
 
@@ -114,19 +114,16 @@ function _openEventModal(ev) {
   m.classList.add("open");
 }
 
-// ===== 2026 연간 운영계획 (출처: 한국장미회 2026년 운영계획안) =====
-// 월별 정기 프로그램 + 핵심 이벤트. 행사 일정 페이지의 "연간 캘린더"로 렌더링됩니다.
+// ===== 2026년 한 해 활동 (실제로 한 일 기준, 활동일지와 맞춘다) =====
 const ANNUAL_PLAN_2026 = [
-  { month: "1~2월", emoji: "🗂️", title: "운영위원회 · 연간계획 수립" },
-  { month: "3월",   emoji: "🌱", title: "푸르닝데이 · 정기총회(AGM)" },
-  { month: "4월",   emoji: "🌷", title: "봄 장미 교육" },
-  { month: "5월",   emoji: "🌹", title: "서울장미축제 참여 (중랑구 MOU)" },
-  { month: "6월",   emoji: "☀️", title: "여름철 장미 관리 교육" },
-  { month: "7~8월", emoji: "🛠️", title: "운영 정비" },
-  { month: "9월",   emoji: "🚌", title: "장미정원 투어 (1박 2일)" },
-  { month: "10월",  emoji: "🕊️", title: "세계평화의 장미정원 조성" },
-  { month: "11월",  emoji: "📚", title: "장미 집중 교육" },
-  { month: "12월",  emoji: "🎉", title: "송년회" },
+  { month: "3월",  emoji: "✂️", title: "Pruning Day(겨울 전정) · 정기총회" },
+  { month: "4월",  emoji: "🌱", title: "에버랜드 장미 육종 온실 탐방" },
+  { month: "5월",  emoji: "🌹", title: "중랑 서울장미축제 참여" },
+  { month: "6월",  emoji: "🌧️", title: "회원 정원 방문 · 감곡성당 여름 전정" },
+  { month: "9월",  emoji: "🏛️", title: "예산 답사" },
+  { month: "10월", emoji: "🕊️", title: "파주 평화의 장미정원 재조성" },
+  { month: "11월", emoji: "🖼️", title: "국립중앙박물관 추사 특별전" },
+  { month: "12월", emoji: "🎉", title: "송년모임" },
 ];
 
 function loadAnnualPlan(targetId) {

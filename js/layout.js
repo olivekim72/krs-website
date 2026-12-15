@@ -11,7 +11,7 @@
       { href: "events.html#tour",   label: "장미정원투어" },
       { href: "events.html#events", label: "행사 & 이벤트" },
     ] },
-    { href: "gallery.html", label: "활동" },
+    { href: "gallery.html", label: "활동일지" },
     { href: "stories.html", label: "회원이야기" },
     { href: "shop.html",    label: "굿즈샵" },
   ];
@@ -24,7 +24,7 @@
         return '<li><a href="' + c.href + '">' + c.label + "</a></li>";
       }).join("");
       const active = p.match && p.match === current ? " active" : "";
-      return '<li class="nav-dd"><a href="#" class="menu-link' + active + '">' + p.label +
+      return '<li class="nav-dd"><a href="#" role="button" aria-expanded="false" class="menu-link' + active + '">' + p.label +
         ' ▾</a><ul class="dd-list">' + sub + "</ul></li>";
     }
     const active = p.href.toLowerCase() === current ? " active" : "";
@@ -54,7 +54,7 @@
       "</div>" +
     "</header>";
 
-  const year = "2026";
+  const year = new Date().getFullYear();
   const footer =
     '<footer class="footer" id="contact">' +
       '<div class="container">' +
@@ -70,7 +70,7 @@
             '<a href="about.html">한국장미회 소개</a>' +
             '<a href="guide.html">장미 가꾸기</a>' +
             '<a href="events.html">교육행사</a>' +
-            '<a href="gallery.html">활동</a>' +
+            '<a href="gallery.html">활동일지</a>' +
             '<a href="stories.html">회원이야기</a>' +
           "</div>" +
           "<div>" +
@@ -79,9 +79,10 @@
             '<a href="shop.html">굿즈샵 (오픈 예정)</a>' +
             '<a href="mailto:korea-rose@naver.com">📧 korea-rose@naver.com</a>' +
             '<a href="https://cafe.naver.com/korearose" target="_blank" rel="noopener">☕ 네이버 카페 바로가기</a>' +
+            '<a href="https://blog.naver.com/korea-rose" target="_blank" rel="noopener">📝 네이버 블로그 바로가기</a>' +
           "</div>" +
         "</div>" +
-        '<div class="copy">© ' + year + " 한국장미회 (Korea Rose Society) · 시안(prototype) — 내용은 임시 예시입니다.</div>" +
+        '<div class="copy">© ' + year + " 한국장미회 (Korea Rose Society)</div>" +
       "</div>" +
     "</footer>";
 
@@ -95,7 +96,7 @@
   if (!document.querySelector('link[rel="icon"]')) {
     const fav = document.createElement("link");
     fav.rel = "icon";
-    fav.href = "images/logo.jpg";
+    fav.href = "images/logo.png";
     document.head.appendChild(fav);
   }
 
@@ -163,8 +164,8 @@
     if (toggle) {
       toggle.addEventListener("click", function (e) {
         e.preventDefault();
-        dropdowns.forEach(function (o) { if (o !== dd) o.classList.remove("open"); });
-        dd.classList.toggle("open");
+        dropdowns.forEach(function (o) { if (o !== dd) { o.classList.remove("open"); o.querySelector(".menu-link").setAttribute("aria-expanded", "false"); } });
+        toggle.setAttribute("aria-expanded", String(dd.classList.toggle("open")));
       });
     }
   });

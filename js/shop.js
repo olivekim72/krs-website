@@ -30,6 +30,6 @@ async function loadProducts(targetId) {
       );
     }).join("");
   } catch (e) {
-    target.innerHTML = "<p style='color:#999'>상품 정보를 불러오지 못했습니다. (data/products.json 확인)</p>";
+    target.innerHTML = "<p style='color:#999'>상품 정보를 불러오지 못했습니다.</p>";
   }
 }

@@ -629,3 +629,32 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 14px; min-
   .work-icons { grid-template-columns: repeat(2, 1fr); }
   .photo-band-item { height: 170px; }
 }
+
+/* ===== 블로그 · 활동일지 (2026-12) ===== */
+.feed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
+.feed-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-sm); transition: box-shadow .2s, border-color .2s; }
+.feed-card:hover { box-shadow: var(--shadow); border-color: var(--rose-light); }
+.feed-card img { width: 100%; height: 180px; object-fit: cover; }
+.feed-body { padding: 18px 20px 20px; display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+.feed-body h3 { font-size: 18px; color: var(--ink); margin-bottom: 6px; line-height: 1.45; }
+.feed-body p { color: var(--gray); font-size: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.feed-date { margin-top: auto; padding-top: 12px; color: var(--gray); font-size: 13px; }
+.feed-empty { grid-column: 1 / -1; text-align: center; color: var(--gray); }
+.feed-empty a { color: var(--rose-deep); font-weight: 600; }
+.feed-more { text-align: center; margin-top: 32px; }
+.room-band { background: var(--blush); }
+.act-filter { justify-content: center; }
+.chip[aria-pressed="true"] { background: var(--rose-deep); border-color: var(--rose-deep); color: #fff; }
+.act-count { text-align: center; color: var(--gray); font-size: 14px; margin: 18px 0; }
+.act-list { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+.act-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px 26px; box-shadow: var(--shadow-sm); scroll-margin-top: 96px; }
+.act-card:target { border-color: var(--rose); }
+.act-card h3 { color: var(--rose-deep); font-size: 20px; margin-bottom: 8px; }
+.act-card p { font-size: 15px; }
+.act-card .act-meta { color: var(--gray); font-size: 14px; margin-bottom: 10px; }
+.act-card .event-tag { margin: 0 6px 0 0; }
+.act-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 16px 0 6px; }
+.act-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.consent { background: var(--cream); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; font-size: 14px; margin-bottom: 12px; }
+.consent dt { font-weight: 700; margin-top: 6px; } .consent dd { color: var(--gray); }
+.menu-link:focus-visible, .chip:focus-visible, .btn:focus-visible, .feed-card:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }

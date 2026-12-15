@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>한국장미회 | Korea Rose Society</title>
   <meta name="description" content="한국장미회(Korea Rose Society)는 세계장미회(WFRS) 회원 단체로, 장미 문화의 보급·교육, 정원 투어, 국제 교류와 회원 간 나눔을 이어갑니다.">
+  <link rel="canonical" href="https://krs-website-mu.vercel.app/">
+  <link rel="icon" href="images/logo.png">
+  <meta property="og:site_name" content="한국장미회 (Korea Rose Society)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="한국장미회 | Korea Rose Society">
+  <meta property="og:description" content="한국장미회(Korea Rose Society)는 세계장미회(WFRS) 회원 단체로, 장미 문화의 보급·교육, 정원 투어, 국제 교류와 회원 간 나눔을 이어갑니다.">
+  <meta property="og:url" content="https://krs-website-mu.vercel.app/">
+  <meta property="og:image" content="https://krs-website-mu.vercel.app/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -54,7 +64,7 @@
           <div class="photo-card-body">
             <span class="tag">회원이야기</span>
             <h3>내 정원의 장미 이야기</h3>
-            <p>회원들이 직접 올린 사진과 기록을 나눠요.</p>
+            <p>블로그와 카페에 올라온 회원들의 글을 만나보세요.</p>
           </div>
         </a>
       </div>
@@ -106,6 +116,24 @@
     </div>
   </section>
 
+  <!-- ===== 최근 활동 ===== -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">최근 활동</h2>
+      <div class="feed-grid" id="recent-activity"></div>
+      <p class="feed-more"><a href="gallery.html" class="btn btn-rose-outline">활동일지 전체 보기 →</a></p>
+    </div>
+  </section>
+
+  <!-- ===== 블로그 새 글 ===== -->
+  <section class="section section-alt">
+    <div class="container">
+      <h2 class="section-title">블로그 새 글</h2>
+      <div class="feed-grid" id="blog-latest"></div>
+      <p class="feed-more"><a href="https://blog.naver.com/korea-rose" target="_blank" rel="noopener" class="btn btn-rose-outline">한국장미회 블로그 가기 →</a></p>
+    </div>
+  </section>
+
   <!-- ===== 풀 너비 사진 밴드 ===== -->
   <section class="photo-band" aria-label="한국장미회 장미정원 사진">
     <div class="photo-band-item" style="background-image:url('images/garden/band-1.jpg')"></div>
@@ -133,6 +161,12 @@
   <script type="module" src="js/auth.js"></script>
   <!-- 페이지 스크립트 -->
   <script src="js/events.js"></script>
-  <script>loadEvents("event-preview", 3);</script>
+  <script src="js/activity.js"></script>
+  <script src="js/feed.js"></script>
+  <script>
+    loadEvents("event-preview", 3);
+    loadRecentActivities("recent-activity", 3);
+    loadBlog("blog-latest", 3);
+  </script>
 </body>
 </html>

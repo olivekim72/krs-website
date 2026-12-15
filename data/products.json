@@ -1,7 +1,7 @@
 [
   {
     "name": "장미 모종 (포트묘)",
-    "price": 12000,
+    "price": null,
     "category": "원예",
     "emoji": "🌱",
     "image": "images/garden/r111.jpg",
@@ -9,7 +9,7 @@
   },
   {
     "name": "장미 씨앗 모음",
-    "price": 6000,
+    "price": null,
     "category": "원예",
     "emoji": "🌰",
     "image": "",
@@ -17,7 +17,7 @@
   },
   {
     "name": "한국장미회 에코백",
-    "price": 15000,
+    "price": null,
     "category": "굿즈",
     "emoji": "👜",
     "image": "",
@@ -25,7 +25,7 @@
   },
   {
     "name": "장미 일러스트 엽서 세트",
-    "price": 5000,
+    "price": null,
     "category": "굿즈",
     "emoji": "💌",
     "image": "images/garden/r123.jpg",
@@ -33,7 +33,7 @@
   },
   {
     "name": "장미 가꾸기 가이드북",
-    "price": 18000,
+    "price": null,
     "category": "도서",
     "emoji": "📗",
     "image": "images/garden/r103.jpg",
@@ -41,7 +41,7 @@
   },
   {
     "name": "전정 가위 (원예용)",
-    "price": 22000,
+    "price": null,
     "category": "도구",
     "emoji": "✂️",
     "image": "",

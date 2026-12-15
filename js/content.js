@@ -9,8 +9,8 @@ const BUCKET = "site-content";
 const MAX_SIZE = 15 * 1024 * 1024;
 
 function esc(t) {
-  return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) {
-    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+  return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
   });
 }
 function fmtDate(s) {
@@ -30,6 +30,7 @@ function todayStr() {
 function attHTML(atts) {
   if (!atts || !atts.length) return "";
   const items = atts.map(function (a) {
+    if (!/^https:\/\//.test(a.url || "")) return "";
     const isImg = (a.type || "").indexOf("image/") === 0;
     if (isImg)
       return '<a class="att-img" href="' + esc(a.url) + '" target="_blank" rel="noopener"><img src="' + esc(a.url) + '" alt="첨부 이미지" loading="lazy"></a>';
@@ -38,7 +39,25 @@ function attHTML(atts) {
   return '<div class="att-wrap">' + items + "</div>";
 }
 
+// 큰 사진은 올리기 전에 긴 변 1600px JPEG 로 줄인다 (위치정보도 함께 빠진다)
+async function shrink(file) {
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
+  try {
+    const bmp = await createImageBitmap(file, { imageOrientation: "from-image" });
+    const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    if (k === 1 && file.type !== "image/jpeg") return file;
+    const cv = document.createElement("canvas");
+    cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+    const g = cv.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0, 0, cv.width, cv.height);
+    g.drawImage(bmp, 0, 0, cv.width, cv.height);
+    const blob = await new Promise(function (r) { cv.toBlob(r, "image/jpeg", 0.82); });
+    return blob ? new File([blob], (file.name || "photo").replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : file;
+  } catch (e) { return file; }
+}
+
 async function uploadOne(file, section, userId) {
+  file = await shrink(file);
   const safe = (file.name || "file").replace(/[^\w.\-가-힣]+/g, "_");
   const path = section + "/" + (userId || "anon") + "/" + Date.now() + "-" + Math.floor(Math.random() * 1e6) + "-" + safe;
   const up = await supabase.storage.from(BUCKET).upload(path, file);
@@ -126,6 +145,9 @@ function initBoard(board) {
       .eq("section", section)
       .order("content_date", { ascending: false })
       .order("created_at", { ascending: false });
+    // 방문자에게는 빈 보드나 오류 대신 아무것도 보이지 않게 한다
+    if (!canEdit && (res.error || !(res.data || []).length)) { (board.closest("section") || board).style.display = "none"; return; }
+    (board.closest("section") || board).style.display = "";
     if (res.error) {
       list.innerHTML = '<p style="color:var(--gray)">불러오기 실패: ' + esc(res.error.message) + "</p>";
       return;

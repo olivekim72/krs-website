@@ -132,7 +132,7 @@ async function renderAuthSlot() {
   const user = await getUser();
   if (user) {
     slot.innerHTML =
-      '<span class="auth-name">🌹 ' + nicknameOf(user) + "님</span>" +
+      '<span class="auth-name">🌹 ' + String(nicknameOf(user)).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }) + "님</span>" +
       ' <a href="#" id="logout-link" class="auth-link">로그아웃</a>';
     const link = document.getElementById("logout-link");
     if (link) {

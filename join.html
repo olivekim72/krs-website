@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>회원 입회신청 | 한국장미회</title>
   <meta name="description" content="한국장미회 회원 입회신청 — 양식을 작성하시면 사무국에서 확인 후 연락드립니다. 장미를 사랑하는 누구나 함께할 수 있습니다.">
+  <link rel="canonical" href="https://krs-website-mu.vercel.app/join.html">
+  <link rel="icon" href="images/logo.png">
+  <meta property="og:site_name" content="한국장미회 (Korea Rose Society)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="회원 입회신청 | 한국장미회">
+  <meta property="og:description" content="한국장미회 회원 입회신청 — 양식을 작성하시면 사무국에서 확인 후 연락드립니다. 장미를 사랑하는 누구나 함께할 수 있습니다.">
+  <meta property="og:url" content="https://krs-website-mu.vercel.app/join.html">
+  <meta property="og:image" content="https://krs-website-mu.vercel.app/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -69,6 +79,13 @@
           <label for="f-msg">관심 분야 / 가입 동기</label>
           <textarea id="f-msg" name="관심분야_가입동기" placeholder="예) 장미 재배에 관심이 많아 전정·관리 실습에 참여하고 싶습니다."></textarea>
         </div>
+        <dl class="consent">
+          <dt>수집 항목</dt><dd>필수: 성명, 연락처, 주소 / 선택: 이메일, 회원 구분, 재배 경력, 관심 분야·가입 동기</dd>
+          <dt>이용 목적</dt><dd>입회 심사와 연락, 회원 관리와 모임 안내</dd>
+          <dt>보유 기간</dt><dd>회원 탈퇴 때까지. 입회하지 않으면 확인을 마친 뒤 지웁니다.</dd>
+          <dt>전송 방법</dt><dd>작성한 내용은 폼 전송 서비스 Web3Forms 를 거쳐 사무국 메일(korea-rose@naver.com)로 전달됩니다.</dd>
+          <dt>거부할 권리</dt><dd>동의하지 않을 수 있습니다. 다만 필수 항목에 동의하지 않으면 온라인 입회신청을 받을 수 없습니다.</dd>
+        </dl>
         <div class="field">
           <label><input type="checkbox" required style="width:auto;"> 개인정보 수집·이용에 동의합니다. *</label>
         </div>
@@ -95,7 +112,7 @@
   <script src="js/layout.js"></script>
   <script type="module" src="js/auth.js"></script>
   <script>
-    // 입회신청 폼 제출 — 페이지 이동 없이 FormSubmit 으로 전송하고 성공 화면 표시
+    // 입회신청 폼 제출 — 페이지 이동 없이 Web3Forms 로 전송하고 성공 화면 표시
     (function () {
       var form = document.getElementById("join-form");
       var errBox = document.getElementById("form-error");

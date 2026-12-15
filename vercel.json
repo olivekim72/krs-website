@@ -1,6 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": false,
+  "functions": {
+    "api/keepalive.js": { "includeFiles": "js/config.js" }
+  },
+  "crons": [
+    { "path": "/api/keepalive", "schedule": "0 20 * * *" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
