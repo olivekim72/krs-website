@@ -48,14 +48,14 @@
     box.innerHTML = items.length ? items.map(blogCard).join("") : more(BLOG_URL, "한국장미회 블로그에서 보기");
   };
 
-  // 블로그 안의 방 하나. 방이 없거나 글이 없으면 section 을 숨긴 채로 둔다.
-  window.loadBlogRoom = async function (sectionId, room, limit) {
+  // 카페 안의 게시판 하나. 게시판이 없거나 글이 없으면 section 을 숨긴 채로 둔다.
+  window.loadCafeRoom = async function (sectionId, room, limit) {
     const sec = document.getElementById(sectionId);
     if (!sec) return;
-    const d = await get("/api/blog?room=" + encodeURIComponent(room));
+    const d = await get("/api/cafe?room=" + encodeURIComponent(room));
     if (!d || !d.room || !d.items.length) return;
     sec.querySelector(".room-name").textContent = d.room.name;
-    sec.querySelector(".room-link").href = safeUrl(d.room.link, BLOG_URL);
+    sec.querySelector(".room-link").href = safeUrl(d.room.link, CAFE_URL);
     sec.querySelector(".feed-grid").innerHTML = d.items.slice(0, limit || 6).map(blogCard).join("");
     sec.hidden = false;
   };
