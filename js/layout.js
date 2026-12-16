@@ -122,7 +122,7 @@
     // 절대 URL 기준(소셜 미리보기 이미지는 절대경로 권장)
     const origin = location.origin && location.origin !== "null" ? location.origin : "";
     const base = origin + location.pathname.replace(/[^/]*$/, "");
-    const ogImage = base + "images/garden/hero.jpg";
+    const ogImage = base + "images/garden/main-hero.jpg";
 
     ensureMeta("name", "theme-color", "#A6324F");
     ensureMeta("property", "og:site_name", SITE);

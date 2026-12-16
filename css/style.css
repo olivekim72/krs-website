@@ -498,7 +498,7 @@ table.data-table { width: 100%; border-collapse: collapse; font-size: 14px; min-
   min-height: 74vh;
   display: flex;
   align-items: center;
-  background: var(--ink) url("../images/garden/hero.jpg") center 38% / cover no-repeat;
+  background: var(--ink) url("../images/garden/main-hero.jpg") 72% 62% / cover no-repeat;
   border-bottom: 3px solid var(--gold-soft);
 }
 .hero-overlay {
