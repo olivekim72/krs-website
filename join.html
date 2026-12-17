@@ -146,7 +146,7 @@
         .catch(function (err) {
           if (btn) { btn.disabled = false; btn.textContent = original; }
           if (errBox) {
-            errBox.textContent = "⚠️ 전송 중 문제가 발생했습니다. 잠시 후 다시 시도하시거나 korea-rose@naver.com 으로 직접 보내주세요. (" + err.message + ")";
+            errBox.textContent = "⚠️ 전송 중 문제가 발생했습니다. 잠시 후 다시 시도하시거나 korearose.org@gmail.com 으로 직접 보내주세요. (" + err.message + ")";
             errBox.style.display = "block";
           }
         });

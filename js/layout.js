@@ -63,7 +63,7 @@
             '<h4 class="footer-brand"><img src="images/logo-footer.png" alt="" class="footer-logo">' +
               '<span class="footer-brand-name">한국장미회<small>KOREA ROSE SOCIETY</small></span></h4>' +
             '<p style="opacity:.85;font-size:14px;max-width:300px;">세계장미회(WFRS) 회원 단체.<br>장미 문화의 보급·교육과 국제 교류, 회원 간 배움과 나눔을 이어갑니다.</p>' +
-            '<p style="opacity:.9;font-size:14px;margin-top:12px;">📧 <a href="mailto:korea-rose@naver.com" style="display:inline;padding:0;">korea-rose@naver.com</a></p>' +
+            '<p style="opacity:.9;font-size:14px;margin-top:12px;">📧 <a href="mailto:korearose.org@gmail.com" style="display:inline;padding:0;">korearose.org@gmail.com</a></p>' +
           "</div>" +
           "<div>" +
             "<h4>바로가기</h4>" +
@@ -77,7 +77,7 @@
             "<h4>함께하기 · 연락처</h4>" +
             '<a href="join.html">회원 입회신청</a>' +
             '<a href="shop.html">굿즈샵 (오픈 예정)</a>' +
-            '<a href="mailto:korea-rose@naver.com">📧 korea-rose@naver.com</a>' +
+            '<a href="mailto:korearose.org@gmail.com">📧 korearose.org@gmail.com</a>' +
             '<a href="https://cafe.naver.com/korearose" target="_blank" rel="noopener">☕ 네이버 카페 바로가기</a>' +
             '<a href="https://blog.naver.com/korea-rose" target="_blank" rel="noopener">📝 네이버 블로그 바로가기</a>' +
           "</div>" +
